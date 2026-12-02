@@ -5,11 +5,11 @@
 AI agents are a new kind of online shopper. With Trusteed, the network that connects businesses and agents, they can buy from your store on your terms.
 
 - Set your business rules: who can buy, up to what amount, which categories you don't offer to agents, price limits, stock levels that protect you from fraudulent agents, and more.
-- Get signed receipts. Every transaction produces a cryptographically signed, tamper-evident receipt that documents the purchase. Aligned with eIDAS (EU) and eSIGN (USA), but not yet a *qualified* signature or timestamp, so on its own it isn't ready-made dispute evidence for a bank or court.
+- Get signed receipts. Each agent purchase made over MCP through Trusteed produces a cryptographically signed, verifiable receipt in which any later change to its contents is detected. It records what the agent did; on its own it is not a qualified electronic signature or timestamp, so it isn't ready-made dispute evidence for a bank or court.
 - See what agents do: how much they spend, what they buy and how often.
 - Block agents that look dangerous or cause problems.
 - Digital-currency payments through the x402 protocol are in sandbox (test value only); they are not available for real purchases.
-- Let agents buy from your store through the Trusteed network, which carries the identity, the rules and the receipt for each order. Payment still goes through your existing Magento payment methods.
+- Let agents buy from your store through the Trusteed network, which carries the identity, the rules and, for purchases agents make over MCP, the receipt. Payment still goes through your existing Magento payment methods.
 
 ## Video guide
 
@@ -35,7 +35,7 @@ AI agents are a new kind of online shopper. With Trusteed, the network that conn
 |--------------------------------------|
 | ![Receipts list](docs/screenshots/screenshot-09-receipts-list.png) |
 
-Every agent-originated order gets a signed trust receipt, listed under **Trusteed → My sales → Recibos de venta** with its verification status and receipt URI. From the list you can open a receipt's detail to read its fields and copy the raw JWS. Standalone public verification of an arbitrary JWS does not have a dedicated endpoint yet.
+An order an agent places over MCP through Trusteed gets a signed trust receipt, listed under **Trusteed → My sales → Recibos de venta** with its verification status and receipt URI. From the list you can open a receipt's detail to read its fields and copy the raw JWS. Standalone public verification of an arbitrary JWS does not have a dedicated endpoint yet. Other purchase routes (ACP REST, WebMCP, browser payment) are measured separately. Coverage is measured and published at /status and /api/v1/health (`trust_receipt_coverage`).
 
 ## Features
 
@@ -43,7 +43,7 @@ Every agent-originated order gets a signed trust receipt, listed under **Trustee
 - Webhook outbox: order, shipment and refund delivery to the Trusteed backend, with automatic retry and backoff.
 - Agent token verification: the agent's identity is checked on every checkout request.
 - Enforcement gate (HITL): when the backend's R043 rule fires, the order is held for human approval instead of being submitted.
-- Trust receipts: every agent transaction produces a receipt signed with Ed25519.
+- Trust receipts: each agent purchase made over MCP through Trusteed produces a receipt signed with Ed25519; other purchase routes are measured separately.
 - Admin dashboard: a single-page app showing agent sessions, sales, rules and health status.
 - Audit log: every agent interaction is recorded with its identity and verdict.
 

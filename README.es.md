@@ -5,11 +5,11 @@
 Los agentes de IA son un tipo nuevo de comprador online. Con Trusteed, la red que conecta a negocios y agentes, pueden comprar en tu tienda con las condiciones que tú fijes.
 
 - Define tus reglas de negocio: a quién dejas comprar, hasta qué importe, qué categorías no quieres ofrecer a los agentes, límites de precio, niveles de stock que te protejan de agentes fraudulentos, y más.
-- Recibe recibos firmados. Cada transacción genera un recibo firmado criptográficamente, en el que cualquier manipulación se puede detectar, y que te sirve como evidencia de la compra si hay una disputa. Alineado con eIDAS (UE) y con eSIGN (EE. UU.).
+- Recibe recibos firmados. Cada compra que un agente hace por MCP a través de Trusteed genera un recibo firmado criptográficamente y verificable, en el que cualquier cambio posterior en su contenido se detecta. Registra lo que hizo el agente; por sí solo no es una firma ni un sello de tiempo electrónicos cualificados, así que no sirve como evidencia de disputa lista para un banco o un tribunal.
 - Consulta lo que hacen los agentes: cuánto gastan, qué productos compran y con qué frecuencia.
 - Bloquea a los agentes que parezcan peligrosos o den problemas.
 - Acepta pagos de agentes en divisas digitales. La red Trusteed los liquida sobre el protocolo x402. Este módulo no procesa esos pagos por su cuenta, así que tu checkout de Magento sigue como está hoy. Los rails de pago se configuran en el lado de Trusteed y se muestran en el panel de administración.
-- Deja que los agentes compren en tu tienda a través de la red Trusteed, que aporta la identidad, las reglas y el recibo de cada pedido. El cobro sigue pasando por los métodos de pago que ya tienes en Magento.
+- Deja que los agentes compren en tu tienda a través de la red Trusteed, que aporta la identidad, las reglas y, en las compras que los agentes hacen por MCP, el recibo. El cobro sigue pasando por los métodos de pago que ya tienes en Magento.
 
 ## Vídeo guía
 
@@ -35,7 +35,7 @@ Los agentes de IA son un tipo nuevo de comprador online. Con Trusteed, la red qu
 |------------------------------------------------|
 | ![Listado de recibos](docs/screenshots/screenshot-09-receipts-list.png) |
 
-Cada pedido originado por un agente genera un recibo de confianza firmado, listado en **Trusteed → Mis ventas → Recibos de venta** con su estado de verificación y su URI. Desde el listado puedes abrir el detalle de un recibo para ver sus campos y copiar el JWS en bruto. Verificar por tu cuenta un JWS cualquiera todavía no tiene un endpoint público dedicado.
+Cada pedido que un agente hace por MCP a través de Trusteed genera un recibo de confianza firmado, listado en **Trusteed → Mis ventas → Recibos de venta** con su estado de verificación y su URI. Desde el listado puedes abrir el detalle de un recibo para ver sus campos y copiar el JWS en bruto. Verificar por tu cuenta un JWS cualquiera todavía no tiene un endpoint público dedicado. Las demás vías de compra (ACP REST, WebMCP, pago en navegador) se miden por separado. La cobertura medida se publica en /status y /api/v1/health (`trust_receipt_coverage`).
 
 ## Características
 
@@ -43,7 +43,7 @@ Cada pedido originado por un agente genera un recibo de confianza firmado, lista
 - Cola de salida de webhooks (outbox): entrega fiable de pedidos, envíos y reembolsos al backend de Trusteed, con reintento y backoff automáticos.
 - Verificación del token del agente: valida la identidad del agente en cada solicitud de checkout.
 - Puerta de aprobación (HITL): cuando salta la regla R043 del backend, el pedido queda retenido a la espera de aprobación humana en vez de enviarse.
-- Recibos de confianza: cada transacción de un agente genera un recibo firmado con Ed25519.
+- Recibos de confianza: cada compra que un agente hace por MCP a través de Trusteed genera un recibo firmado con Ed25519; las demás vías de compra se miden por separado.
 - Panel de administración: una SPA que muestra sesiones de agentes, ventas, reglas y estado de salud.
 - Registro de auditoría: cada interacción de un agente queda registrada con su identidad y el veredicto.
 

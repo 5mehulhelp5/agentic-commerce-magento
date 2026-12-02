@@ -5,11 +5,11 @@
 KI-Agenten sind eine neue Art von Online-Käufern. Mit Trusteed, dem Netzwerk, das Unternehmen und Agenten verbindet, können sie zu Ihren Bedingungen in Ihrem Shop einkaufen.
 
 - Legen Sie Ihre Geschäftsregeln fest: wer kaufen darf, bis zu welchem Betrag, welche Kategorien Sie Agenten nicht anbieten, Preisgrenzen, Lagerbestände, die Sie vor betrügerischen Agenten schützen, und mehr.
-- Erhalten Sie signierte Belege. Jede Transaktion erzeugt einen kryptografisch signierten Beleg, an dem sich jede Manipulation erkennen lässt und den Sie im Streitfall als Nachweis des Kaufs verwenden können. An eIDAS (EU) und eSIGN (USA) ausgerichtet.
+- Erhalten Sie signierte Belege. Jeder Kauf, den ein Agent per MCP über Trusteed tätigt, erzeugt einen kryptografisch signierten, überprüfbaren Beleg, in dem jede spätere Änderung seines Inhalts erkannt wird. Er hält fest, was der Agent getan hat; für sich allein ist er keine qualifizierte elektronische Signatur und kein qualifizierter Zeitstempel, sodass er kein fertiger Streitfallnachweis für eine Bank oder ein Gericht ist.
 - Sehen Sie, was Agenten tun: wie viel sie ausgeben, was sie kaufen und wie oft.
 - Sperren Sie Agenten, die gefährlich wirken oder Probleme verursachen.
 - Nehmen Sie Agentenzahlungen in digitalen Währungen an. Das Trusteed-Netzwerk begleicht sie über das x402-Protokoll. Dieses Modul verarbeitet diese Zahlungen nicht selbst, Ihr Magento-Checkout bleibt also so, wie er heute ist. Die Zahlungswege werden auf der Trusteed-Seite konfiguriert und an das Admin-Panel zurückgemeldet.
-- Lassen Sie Agenten über das Trusteed-Netzwerk in Ihrem Shop einkaufen. Es führt Identität, Regeln und Beleg zu jeder Bestellung mit. Die Zahlung läuft weiterhin über Ihre bestehenden Magento-Zahlungsarten.
+- Lassen Sie Agenten über das Trusteed-Netzwerk in Ihrem Shop einkaufen. Es führt Identität, Regeln und, bei Käufen, die Agenten per MCP tätigen, den Beleg mit. Die Zahlung läuft weiterhin über Ihre bestehenden Magento-Zahlungsarten.
 
 ## Screenshots
 
@@ -29,7 +29,7 @@ KI-Agenten sind eine neue Art von Online-Käufern. Mit Trusteed, dem Netzwerk, d
 |------------------------------------------------|
 | ![Belegliste](docs/screenshots/screenshot-09-receipts-list.png) |
 
-Jede von einem Agenten ausgelöste Bestellung erzeugt einen signierten Trust Receipt, aufgeführt unter **Trusteed → Mis ventas → Recibos de venta** mit Verifizierungsstatus und Beleg-URI. Aus der Liste können Sie die Detailansicht eines Belegs öffnen, um seine Felder zu lesen und den rohen JWS zu kopieren. Für die eigenständige öffentliche Prüfung eines beliebigen JWS gibt es bislang keinen eigenen Endpunkt.
+Jede Bestellung, die ein Agent per MCP über Trusteed aufgibt, erzeugt einen signierten Trust Receipt, aufgeführt unter **Trusteed → Mis ventas → Recibos de venta** mit Verifizierungsstatus und Beleg-URI. Aus der Liste können Sie die Detailansicht eines Belegs öffnen, um seine Felder zu lesen und den rohen JWS zu kopieren. Für die eigenständige öffentliche Prüfung eines beliebigen JWS gibt es bislang keinen eigenen Endpunkt. Andere Kaufwege (ACP REST, WebMCP, Browser-Zahlung) werden separat gemessen. Die gemessene Abdeckung wird unter /status und /api/v1/health (`trust_receipt_coverage`) veröffentlicht.
 
 ## Funktionen
 
@@ -37,7 +37,7 @@ Jede von einem Agenten ausgelöste Bestellung erzeugt einen signierten Trust Rec
 - Webhook-Outbox: zuverlässige Zustellung von Bestellungen, Versand und Rückerstattungen an das Trusteed-Backend, mit automatischem Wiederholungsversuch und Backoff.
 - Agenten-Token-Verifizierung: prüft die Identität des Agenten bei jeder Checkout-Anfrage.
 - Freigabe-Gate (HITL): löst die Regel R043 des Backends aus, wird die Bestellung zur Freigabe durch einen Menschen zurückgehalten, statt abgeschickt zu werden.
-- Trust Receipts: jede Agententransaktion erzeugt einen mit Ed25519 signierten Beleg.
+- Trust Receipts: jeder Kauf, den ein Agent per MCP über Trusteed tätigt, erzeugt einen mit Ed25519 signierten Beleg; andere Kaufwege werden separat gemessen.
 - Admin-Dashboard: eine SPA mit Agentensitzungen, Verkäufen, Regeln und Statusübersicht.
 - Audit-Log: jede Interaktion eines Agenten wird mit Identität und Ergebnis protokolliert.
 

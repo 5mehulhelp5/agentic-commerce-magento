@@ -5,11 +5,11 @@
 Les agents IA sont un nouveau type d'acheteur en ligne. Avec Trusteed, le réseau qui met en relation les entreprises et les agents, ils peuvent acheter dans votre boutique selon vos conditions.
 
 - Définissez vos règles métier : qui peut acheter, jusqu'à quel montant, quelles catégories vous ne proposez pas aux agents, des limites de prix, des niveaux de stock qui vous protègent des agents frauduleux, et plus encore.
-- Recevez des reçus signés. Chaque transaction produit un reçu signé cryptographiquement, dont toute altération est détectable, que vous pouvez utiliser comme preuve de l'achat en cas de litige. Aligné sur eIDAS (UE) et sur eSIGN (États-Unis).
+- Recevez des reçus signés. Chaque achat qu'un agent effectue par MCP via Trusteed génère un reçu signé cryptographiquement et vérifiable, dans lequel toute modification ultérieure de son contenu est détectée. Il enregistre ce que l'agent a fait ; à lui seul, ce n'est pas une signature ni un horodatage électroniques qualifiés, il n'est donc pas une preuve de litige prête à être présentée à une banque ou à un tribunal.
 - Voyez ce que font les agents : combien ils dépensent, ce qu'ils achètent et à quelle fréquence.
 - Bloquez les agents qui semblent dangereux ou posent problème.
 - Acceptez les paiements des agents en monnaies numériques. Le réseau Trusteed les règle via le protocole x402. Ce module ne traite pas ces paiements lui-même : votre tunnel de commande Magento reste tel qu'il est aujourd'hui. Les rails de paiement sont configurés du côté de Trusteed et remontés dans le panneau d'administration.
-- Laissez les agents acheter dans votre boutique via le réseau Trusteed, qui porte l'identité, les règles et le reçu de chaque commande. Le règlement continue de passer par vos moyens de paiement Magento existants.
+- Laissez les agents acheter dans votre boutique via le réseau Trusteed, qui porte l'identité, les règles et, pour les achats que les agents effectuent par MCP, le reçu. Le règlement continue de passer par vos moyens de paiement Magento existants.
 
 ## Captures d'écran
 
@@ -29,7 +29,7 @@ Les agents IA sont un nouveau type d'acheteur en ligne. Avec Trusteed, le résea
 |--------------------------------------------|
 | ![Liste des reçus](docs/screenshots/screenshot-09-receipts-list.png) |
 
-Chaque commande initiée par un agent génère un reçu de confiance signé, répertorié sous **Trusteed → Mis ventas → Recibos de venta** avec son statut de vérification et l'URI du reçu. Depuis la liste, vous pouvez ouvrir le détail d'un reçu pour consulter ses champs et copier le JWS brut. La vérification publique autonome d'un JWS quelconque ne dispose pas encore de point de terminaison dédié.
+Chaque commande qu'un agent passe par MCP via Trusteed génère un reçu de confiance signé, répertorié sous **Trusteed → Mis ventas → Recibos de venta** avec son statut de vérification et l'URI du reçu. Depuis la liste, vous pouvez ouvrir le détail d'un reçu pour consulter ses champs et copier le JWS brut. La vérification publique autonome d'un JWS quelconque ne dispose pas encore de point de terminaison dédié. Les autres voies d'achat (ACP REST, WebMCP, paiement dans le navigateur) sont mesurées séparément. La couverture mesurée est publiée sur /status et /api/v1/health (`trust_receipt_coverage`).
 
 ## Fonctionnalités
 
@@ -37,7 +37,7 @@ Chaque commande initiée par un agent génère un reçu de confiance signé, ré
 - File d'attente sortante de webhooks (outbox) : livraison fiable des commandes, expéditions et remboursements au backend de Trusteed, avec réessai et backoff automatiques.
 - Vérification du jeton de l'agent : l'identité de l'agent est vérifiée à chaque requête de checkout.
 - Verrou d'application (HITL) : lorsque la règle R043 du backend se déclenche, la commande est mise en attente d'une approbation humaine au lieu d'être soumise.
-- Trust Receipts : chaque transaction d'un agent génère un reçu signé avec Ed25519.
+- Trust Receipts : chaque achat qu'un agent effectue par MCP via Trusteed génère un reçu signé avec Ed25519 ; les autres voies d'achat sont mesurées séparément.
 - Tableau de bord d'administration : une SPA affichant les sessions d'agents, les ventes, les règles et l'état de santé.
 - Journal d'audit : chaque interaction d'un agent est enregistrée avec son identité et le verdict.
 

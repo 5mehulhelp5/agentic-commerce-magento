@@ -238,6 +238,12 @@ Investigating the report surfaced something it did not flag: an OAuth scope (`mc
 
 ## Changelog
 
+### 1.3.22
+
+- Changed: the checkout tools script bundled with the module now registers the tools in `window.toolManager` when the browser exposes it, and in `modelContext` otherwise. Nothing changes if "WebMCP checkout tools" is off.
+- No database change in this version. Coming from 1.3.20 or earlier: run `bin/magento setup:upgrade` after updating.
+- Changed (panel): `get_site_map` and `get_page_content` are now labelled as Trusteed documentation ("Look up the Trusteed site map" / "Read a Trusteed page"), not as pages of your store. The three checkout tools now declare an `outputSchema` of `{type:"object"}`.
+
 ### 1.3.21
 
 - Security: the "Trusteed" integration no longer receives any `Magento_Sales::*` permission on a real store (the connector only reads catalog, stock and store settings). `bin/magento setup:upgrade` trims an existing integration; its token is not touched.

@@ -4,6 +4,16 @@ All notable changes to the Trusteed Agentic Commerce module for Magento 2 are do
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Dates are those of the GitHub release; where a version has no release (1.3.5), the date of its tag is used and says so.
 
+## [1.3.22] - 2026-12-18
+
+### Changed
+- The checkout tools script bundled with the module now registers the tools in `window.toolManager` when the browser exposes it, and in `modelContext` otherwise. Nothing changes if "WebMCP checkout tools" is off.
+- No database change in this version. If you are coming from 1.3.20 or earlier, run `bin/magento setup:upgrade` after updating (the permission trimming of the "Trusteed" integration and the order-table column described in 1.3.21 are applied then).
+
+### Changed (panel)
+- In the panel, `get_site_map` and `get_page_content` are now labelled as Trusteed documentation ("Look up the Trusteed site map" / "Read a Trusteed page"), not as pages of your store.
+- The three checkout tools now declare an `outputSchema` of `{type:"object"}`.
+
 ## [1.3.21] - 2026-12-10
 
 ### Security

@@ -224,6 +224,12 @@ seinem Datum**, damit niemand das Urteil von gestern für das von heute hält.
 
 ## Änderungsprotokoll
 
+### 1.3.22
+
+- Geändert: Das im Modul enthaltene Checkout-Tools-Skript registriert die Tools in `window.toolManager`, wenn der Browser es bereitstellt, sonst in `modelContext`. Ist „WebMCP-Checkout-Tools“ (im Admin: „WebMCP checkout tools“) deaktiviert, ändert sich nichts.
+- Keine Datenbankänderung in dieser Version. Bei Update von 1.3.20 oder früher: nach dem Update `bin/magento setup:upgrade` ausführen.
+- Geändert (Panel): `get_site_map` und `get_page_content` werden jetzt als Trusteed-Dokumentation bezeichnet („Trusteed-Sitemap abrufen“ / „Eine Trusteed-Seite lesen“), nicht als Seiten Ihres Shops. Die drei Checkout-Tools deklarieren jetzt ein `outputSchema` `{type:"object"}`.
+
 ### 1.3.21
 
 - Sicherheit: die Integration „Trusteed“ erhält in einem echten Shop keine `Magento_Sales::*`-Berechtigung mehr (der Connector liest nur Katalog, Bestand und Shop-Einstellungen). `bin/magento setup:upgrade` kürzt eine bestehende Integration; ihr Token bleibt unberührt.
